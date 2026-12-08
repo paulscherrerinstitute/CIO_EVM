@@ -658,7 +658,20 @@ begin
   
   FP_LEMO_EN_0         <= '0';
   FP_LEMO_EN_1         <= '0';
-  FP_LEMO_OUT_0        <= evrd_out(0);
+
+-- FP LEMO mapping 
+-- For normal use
+  --FP_LEMO_OUT_0        <= evrd_out(0);
+-- For 10MHz feature
+  U_ClockForward : ODDRE1
+      port map (
+          C  => clk_10mhz,
+	  D1 => '1',
+	  D2 => '0',
+	  SR => '0',
+	  Q  => FP_LEMO_OUT_0
+      );
+
   FP_LEMO_OUT_1        <= evrd_out(1);
 
   -- Assumes CPSI_RTM_FIO
