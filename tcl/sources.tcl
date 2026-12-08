@@ -34,3 +34,4 @@ set_property SCOPED_TO_REF single_clock_measurement [get_files "*/xdc/clock_meas
 
 
 source "$origin_dir/sources_mrf_evm_dc.tcl"
+source "$origin_dir/ref10mhz.tcl"

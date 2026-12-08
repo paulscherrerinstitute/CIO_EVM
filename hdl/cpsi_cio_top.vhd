@@ -195,6 +195,9 @@ architecture STRUCTURE of cpsi_cio_top is
   signal UP_EVT_CLK                            : std_logic;
   signal EVT_CLK                               : std_logic;
 
+  signal clk_10mhz                             : std_logic;
+  signal clk_10mhz_locked                      : std_logic;
+
 begin
 
   irq <= ( 0 => irq_evg, 1 => irq_evrd, 2 => irq_evru, others => '0');
@@ -283,6 +286,14 @@ begin
       axi_aresetn                       => axiRstb,
       axi_ms                            => maxi_ms(T_DLY_IDX_C),
       axi_sm                            => maxi_sm(T_DLY_IDX_C)
+    );
+
+  U_Ref10MHz : entity work.clk_wiz_ref10mhz
+    port map (
+      clk_in1  => CLKSYN_CLK,
+      reset    => '0',
+      clk_out1 => clk_10mhz,
+      locked   => clk_10mhz_locked
     );
 
   b_evm : block is
